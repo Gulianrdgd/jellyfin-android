@@ -3,7 +3,7 @@ name: App / Build
 on:
   push:
     branches:
-      - master
+      - test-build
   pull_request:
 
 permissions:
