@@ -78,6 +78,13 @@ public class ChromecastConnection {
             chromecastSession.setSession(null);
             listener.onSessionEnd(ChromecastUtilities.createSessionObject(castSession, "stopped"));
         }
+
+        // The session may still be resuming when initialize() checks for it, in which case it was reported as stopped
+        @Override
+        public void onSessionResumed(@NonNull CastSession castSession, boolean wasSuspended) {
+            chromecastSession.setSession(castSession);
+            listener.onSessionRejoin(ChromecastUtilities.createSessionObject(castSession));
+        }
     };
 
     /**
